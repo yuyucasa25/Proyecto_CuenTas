@@ -1,7 +1,4 @@
 <?php
-
-header("Access-Control-Allow-Origin: *");
-
 $servername = "localhost";
 $username = "root";
 $password = "";
@@ -13,7 +10,7 @@ if ($conn->connect_error) {
     die("Conexión fallida: " . $conn->connect_error);
 }
 
-$sql = "SELECT nombre_producto, costo, precio_venta, stock, imagen FROM inventario";
+$sql = "SELECT codigo_producto, nombre_producto, costo, precio_venta, stock, imagen FROM inventario";
 $result = $conn->query($sql);
 
 $productos = array();

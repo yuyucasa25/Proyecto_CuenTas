@@ -4,17 +4,17 @@ let gastosAcumulados = 0;
 let ingresosPendientes = [];
 
 function abrirCaja() {
+   
     aperturaCaja = parseFloat(document.getElementById('apertura').value) || 0;
     resetForm();
     updateBalance();
+    
 }
 
 function buscarProducto() {
     const codigoProducto = document.getElementById('codigoProducto').value;
 
-    const urlPhp1 = 'http://localhost/php/Caja/buscarCodigo.php';
-
-    fetch(`${urlPhp1}?codigo=${codigoProducto}`)
+    fetch(`../php/Caja/buscarCodigo.php?codigo=${codigoProducto}`)
         .then(response => response.json())
         .then(data => {
             if (data.error) {
@@ -59,27 +59,27 @@ function registrarIngreso() {
     formDataSalidas.append('codigoProducto', codigoProducto);
     formDataSalidas.append('cantidad', cantidad);
 
-    const urlPhp2 = '../php/Caja/guardarSalidas.php';
-
-    fetch(urlPhp2, {
+    fetch('../php/Caja/guardarSalidas.php', {
         method: 'POST',
         body: formDataSalidas
     })
-    .then(response => response.json())
-    .then(data => {
-        if (data.error) {
-            alert(data.error);
-        } else {
-            console.log(data.message);
+    .then(response => {
+        if (!response.ok) {
+            throw new Error(`Error en la solicitud: ${response.status}`);
         }
+        return response.text();
+    })
+    .then(data => {
+        console.log(data); // Loguear la respuesta del servidor
     })
     .catch(error => {
-        console.error('Error:', error);
-       
+        console.error('Error en la solicitud:', error);
     });
 
     resetForm();
 }
+
+
 
 function registrarGasto() {
     const descripcionGasto = document.getElementById('descripcionGasto').value;
@@ -98,9 +98,7 @@ function guardarGastosAcumulados() {
     formDataGastos.append('totalGastos', gastosAcumulados);
     formDataGastos.append('fecha', fecha);
 
-    const urlPhp3 = '../php/Caja/guardarGastos.php';
-
-    fetch('urlPhp3', {
+    fetch('../php/Caja/guardarGastos.php', {
         method: 'POST',
         body: formDataGastos
     })
@@ -118,12 +116,12 @@ function guardarGastosAcumulados() {
 
 function updateBalance() {
     const balance = aperturaCaja + ingresosAcumulados - gastosAcumulados;
-    document.getElementById('balance').innerText = `$${balance.toLocaleString()}`;
+    document.getElementById('balance').innerText = `Balance General: $${balance.toLocaleString()}`;
 }
 
 function cerrarCaja() {
     const balance = aperturaCaja + ingresosAcumulados - gastosAcumulados;
-    alert(`$${balance.toLocaleString()}`);
+    alert(`Balance actual: $${balance.toLocaleString()}`);
 
     const formDataBalance = new FormData();
     formDataBalance.append('apertura', aperturaCaja);
@@ -131,8 +129,7 @@ function cerrarCaja() {
     formDataBalance.append('gastos', gastosAcumulados);
 
     // Enviar datos al servidor solo cuando se cierra la caja
-    const urlPhp4 = '../php/Caja/guardarBalance.php';
-    fetch(urlPhp4, {
+    fetch('../php/Caja/guardarBalance.php', {
         method: 'POST',
         body: formDataBalance
     })
@@ -173,9 +170,7 @@ function enviarIngresosPendientes() {
     formDataIngresosTotales.append('montoIngreso', ingresosTotales.montoIngreso);
     formDataIngresosTotales.append('fecha', ingresosTotales.fecha);
 
-    const urlPhp5 = '../php/Caja/guardarIngresos.php';
-
-    fetch(urlPhp5, {
+    fetch('../php/Caja/guardarIngresos.php', {
         method: 'POST',
         body: formDataIngresosTotales
     })
@@ -191,8 +186,10 @@ function enviarIngresosPendientes() {
     ingresosPendientes = [];
 }
 
-
 function resetForm() {
+ 
+    console.log("si funciona");
+
     document.getElementById('apertura').value = '';
     document.getElementById('codigoProducto').value = '';
     document.getElementById('nombreProducto').value = '';

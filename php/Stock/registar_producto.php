@@ -11,8 +11,8 @@ if ($conn->connect_error) {
 }
 
 // Obtener datos del formulario
-$codigoProducto = $_POST['codigoProducto'];
-$nombreProducto = $_POST['nombreProducto'];
+$codigoProducto = $_POST['codigoProducto3'];
+$nombreProducto = $_POST['nombreProducto3'];
 $costo = $_POST['costo'];
 $precioVenta = $_POST['precioVenta'];
 $existenciaInicial = $_POST['existenciaInicial'];

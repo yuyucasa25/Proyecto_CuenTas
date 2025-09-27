@@ -1,8 +1,11 @@
 <!DOCTYPE html>
-<html>
+<html lang="es">
 
 <head>
-  <title>📈CuenTas📉</title>
+  <title>CuenTas</title>
+  <link rel="shortcut icon" href="../img/CuenTas.jpeg" />
+  <script src="https://cdn.jsdelivr.net/npm/moment"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <!-- Required meta tags -->
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
@@ -19,6 +22,9 @@
 <body class="m-1">
   <header>
     <!-- place navbar here -->
+      <!-- place navbar here -->
+ 
+
   </header>
   <main class="d-flex">
     <nav class="p-3 m-0 flex-shrink-0 card c5 position-static navbar">
@@ -60,7 +66,7 @@
 
         <li>
           <!-- Botón de WhatsApp -->
-          <a href="https://wa.me/" target="_blank" class="d-flex align-items-center btn card c3 t-btn n-btn">
+          <a href="https://wa.me/+573233513326" target="_blank" class="d-flex align-items-center btn card c3 t-btn n-btn">
            <div>
              <div class="material-symbols-outlined">support_agent</div>
              <p class="h3 text">Soporte</p>
@@ -74,10 +80,10 @@
         <br>
 
         <li>
-          <button class="d-flex align-items-center btn card c1 t-btn n-btn" onclick="">
+          <a href="login.html" class="d-flex align-items-center btn card c1 t-btn n-btn" >
             <div class="material-symbols-outlined">exit_to_app</div>
             <p class="h3 text">Cerrar Sesión</p>
-          </button>
+          </a>
         </li>
     </ul>
       
@@ -87,18 +93,45 @@
 
       <!-- Pagina Inicial --->
       <section class="tab-content" id="contect0">
+        <!-- <?php
+        // Inicia la sesión para obtener datos del usuario
+        session_start();
+      
+        // Verifica si el usuario está autenticado
+        if (isset($_SESSION['usuario_nombre']) && isset($_SESSION['usuario_rol'])) {
+            $nombreUsuario = $_SESSION['usuario_nombre'];
+            $rolUsuario = $_SESSION['usuario_rol'];
+      
+            // Muestra el nombre y el rol del usuario
+            echo '
+            <label>
+              <p class="h4 fw-bold">HOlA!! ' . $nombreUsuario . ' / ' . $rolUsuario . '</p>
+            </label>';
+            echo '
+              
+            ';
+        }
+        ?> -->
+
+        <div class="action c5">
+          <p class="h1 fw-bold">Bienvenidos a CuenTas</p>
+          <p class="h5 fw-bold">tu mejor halidado para incrementar la productividad de tu negocio</p>
+        </div>
+        
         <div class="action c4">
-          <p class="h1">Bienvenidos a CuenTas</p>
-          <p>tu mejor halidado para incrementar la productividad de tu negocio</p>
+          <div>
+            <p class="h1 fw-bold">¡Hola, Bienvenido!</p>
+          </div>
+          
         </div>
 
         <div class="action c2">
-          <p class="h1">Panel de navegación</p>
-          <p>Te permitira acceder a las difrentes opciones que tenemos para ti</p>
+          <p class="h1 fw-bold">Panel de navegación</p>
+          <p class="h5 fw-bold">Te permitira acceder a las difrentes opciones que tenemos para ti</p>
 
           <div class="c5 card">
             
-              <div class="d-flex  align-items-center m-1 c5 btn">
+              <div class="d-flex  align-items-center m-2 p-2 c5" style="border-radius: 5px;">
                 <div class="w-50">
                   <div class="d-flex align-items-center btn card c1 t-btn n-btn">
                     <div class="material-symbols-outlined">home</div>
@@ -110,7 +143,7 @@
                 </div>
               </div>
 
-              <div class="d-flex  align-items-center m-1 c5 btn">
+              <div class="d-flex  align-items-center m-2 p-2 c5" style="border-radius: 5px;">
                 <div class="w-50">
                   <div class="d-flex align-items-center btn card c3 t-btn n-btn">
                     <div class="material-symbols-outlined" >currency_exchange</div>
@@ -122,7 +155,7 @@
                   </div>
               </div>
 
-              <div class="d-flex  align-items-center m-1 c5 btn">
+              <div class="d-flex  align-items-center m-2 p-2 c5" style="border-radius: 5px;">
                 <div class="w-50">
                   <div class="d-flex align-items-center btn card c2 t-btn n-btn">
                     <div class="material-symbols-outlined" >inventory</div>
@@ -135,7 +168,7 @@
                 </div>
               </div>
 
-              <div class="d-flex align-items-center m-1 c5 btn">
+              <div class="d-flex  align-items-center m-2 p-2 c5" style="border-radius: 5px;">
                 <div class="w-50">
                   <div class="d-flex align-items-center btn card c4 t-btn n-btn">
                     <div class="material-symbols-outlined" >finance</div>
@@ -147,6 +180,13 @@
                   <p class="h4 fw-bold">Solicita informes de sus transacciones y mejora tus procesos contables</p>
                   </div>
               </div>
+        </div>
+
+        <div class="action c3 m-3">
+          <p class="h1 fw-bold">Hola soy Yuriana tu asistente en CuenTas</p>
+          <p class="h5 fw-bold"> 
+            Lorem, ipsum dolor sit amet consectetur adipisicing elit. Corrupti blanditiis excepturi iste, animi esse fugit temporibus totam maiores modi nulla facilis libero eum cumque, eius incidunt. Similique quam omnis fugit?
+          </p>  
         </div>
 
       </section>
@@ -161,6 +201,8 @@
             <p class="h2 fw-bold">Abrir Caja</p>
           </label>
             
+
+          
           <div class="d-flex align-items-center">
             <form class="d-inline-flex">
               <input  class="formulario w-75 c5 " placeholder="Ingresar monto" type="number" id="apertura">
@@ -172,7 +214,7 @@
         <!-- Actividades de Caja --->
         <div class="">
           <div class="action c3" >
-            <p class="h1 fw-bold">Ventas</p>
+            <p class="h1 fw-bold">Ingresos</p>
             <div class="form-group d-flex align-items-center justify-content-between">
               <div class="w-25">
                 <label class="h4 fw-bold">Código del Producto</label>
@@ -261,10 +303,6 @@
         <div class="action c2" id="stock">
           <label class="h2 fw-bold">Inventario</label>
 
-          <section class="container">
-            <div id="listadoProductos"></div>
-          </section>
-
           <div class="d-flex">
             <button type="button" class="mt-3 w-10 m-1 p-2 c4 btn t-btn" id="crear-producto">
               <p class="h3 fw-bold">Nuevo producto</p>
@@ -273,6 +311,12 @@
             <button type="button" class="mt-3 w-10 m-1 p-2 c4 btn t-btn" id="comprar-mas-producto">
               <p class="h3 fw-bold">Compras</p>
             </button>
+
+            <button type="button" class="mt-3 w-10 m-1 p-2 c4 btn t-btn" id="ver-listado-productos">
+              <p class="h3 fw-bold">Lista de Productos</p>
+            </button>
+
+
           </div>
         </div>
 
@@ -282,32 +326,32 @@
             
             <div class="d-flex justify-content-between mt-2">
               <p class="h3 mt-2 fw-bold w-50">Código del Producto</p>
-              <input type="text" id="codigoProducto" placeholder="Ingrese código del producto" class="formulario c5 w-75">
+              <input type="text" id="codigoProducto3" placeholder=" código del producto" class="formulario c5 w-75">
             </div>
 
             <div class="d-flex justify-content-between mt-2">
               <p class="h3 mt-2 fw-bold w-50">Nombre del Producto</p>
-              <input type="text" id="nombreProducto" placeholder="Ingrese nombre del producto" class="formulario c5 w-75">
+              <input type="text" id="nombreProducto3" placeholder=" nombre del producto" class="formulario c5 w-75">
             </div>
 
             <div class="d-flex justify-content-between mt-2">
               <p class="h3 mt-2 fw-bold w-50">Costo</p>
-              <input type="number" id="costo" placeholder="Ingrese costo" class="formulario c5 w-75">
+              <input type="number" id="costo" placeholder=" costo" class="formulario c5 w-75">
             </div>
             
             <div class="d-flex justify-content-between mt-2">
               <p class="h3 mt-2 fw-bold w-50">Precio de Venta</p>
-              <input type="number" id="precioVenta" placeholder="Ingrese precio de venta" class="formulario c5 w-75">
+              <input type="number" id="precioVenta" placeholder=" precio de venta" class="formulario c5 w-75">
             </div>
             
             <div class="d-flex justify-content-between mt-2">
               <p class="h3 mt-2 fw-bold w-50">Existencia Inicial</p>
-              <input type="number" id="precioVenta" placeholder="Ingrese precio de venta" class="mb-4 formulario c5 w-75">
+              <input type="number" id="existenciaInicial" placeholder="existencia inicial" class="mb-4 formulario c5 w-75">
             </div>
             
             <div class="text-center">
-              <button type="button" onclick="registrarProducto()" id="agregarproductobtn" class="mt-3 w-50 m-1 p-2 c4 btn t-btn">
-                <p class="h3 fw-bold">Agregar</p>  
+              <button type="button" onclick="registrarProducto()" class="mt-3 w-50 m-1 p-2 c4 btn t-btn">
+                <p class="h3 fw-bold">Agregar Producto</p>  
               </button>
             </div>
           </form>
@@ -319,44 +363,61 @@
             
             <div class="d-flex justify-content-between mt-2">
               <p class="h3 mt-2 fw-bold w-50">Código del Producto</p>
-              <input type="text" id="codigoProducto" placeholder="Ingrese código del producto" class="formulario c5 w-75">
+              <input type="text" id="buscarCodigo" placeholder="Ingrese código del producto" class="formulario c5 w-75">
             </div>
 
             <div class="d-flex justify-content-center mt-2">
-              <button type="button" onclick="buscarProducto()" class="btn t-btn w-25 m-1 c3">
+              <button type="button" onclick="buscarProductoCompra()" class="btn t-btn w-25 m-1 c3">
                 <p class="h2 fw-bold">
                   Buscar
                 </p>
               </button>
             </div>
             
-            <hr>
-
-            <div class="d-flex justify-content-between mt-2">
-              <p class="h3 mt-2 fw-bold w-50">Nombre del Producto</p>
-              <input type="text" id="nombreProducto" placeholder="Ingrese nombre del producto" class="formulario c5 w-75" readonly>
-            </div>
-
-            <div class="d-flex justify-content-between mt-2">
-              <p class="h3 mt-2 fw-bold w-50">Costo</p>
-              <input type="number" id="costo" placeholder="Ingrese costo" class="formulario c5 w-75" readonly>
-            </div>
+            <div>
+             
+              <div class="d-flex justify-content-between mt-2">
+                <p class="h3 mt-2 fw-bold w-50">Nombre del Producto</p>
+                <input type="text" id="nombreProducto2" placeholder=" nombre del producto" class="formulario c5 w-75" readonly>
+              </div>
+  
+              <div class="d-flex justify-content-between mt-2">
+                <p class="h3 mt-2 fw-bold w-50">Costo</p>
+                <input type="number" id="costo2" placeholder=" costo del producto " class="formulario c5 w-75" readonly>
+              </div>
+              
+              <div class="d-flex justify-content-between mt-2">
+                <p class="h3 mt-2 fw-bold w-50">Unidades Compradas</p>
+                <input type="number" id="unidadesCompradas" placeholder="Ingrese unidades compradas" class="formulario c5 w-75">
+              </div>
+           
             
-            <div class="d-flex justify-content-between mt-2">
-              <p class="h3 mt-2 fw-bold w-50">Unidades Compradas</p>
-              <input type="number" id="unidadesCompradas" placeholder="Ingrese unidades compradas" class="formulario c5 w-75">
-            </div>
-            
-            <hr>
+          </div>
 
             <div class="text-center">
-              <button type="button" id="Registarcomprabtn" onclick="registrarProducto()" class="mt-3 w-50 m-1 p-2 c3 btn t-btn">
-                <p class="h3 fw-bold">Registrar Compras</p>  
+              <button type="button" id="Registarcomprabtn" onclick="registrarCompra()" class="mt-3 w-50 m-1 p-2 c3 btn t-btn">
+                <p class="h3">Registrar Compras</p>  
               </button>
             </div>
           </form>
         </div>
 
+        <div class="f-np c3 action" id="formulario3">
+          <label class="h1 fw-bold mb-4"> Listado de Productos </label>
+
+          <div class="c5 action d-flex aling-item-left justify-content-between">
+           
+            <p scope="col" class="h3">Codigo</p>
+            <p scope="col" class="h3">Nombre</p>
+            <p scope="col" class="h3">Costo</p>
+            <p scope="col" class="h3">Precio de Venta</p>
+            <p scope="col" class="h3">Stock</p>
+                
+          </div>
+
+          <div id="listadoProductos" class="">    
+          </div>
+        </div>
       </section>
 
 
@@ -383,6 +444,18 @@
               <p class="h3 fw-bold">Buscar</p>
             </button>
 
+            <div id="graficoContainer">
+              <canvas id="grafico"></canvas>
+          </div>
+
+          <!-- Agrega el botón para buscar otra fecha y recargar la página -->
+          <button   type="button" class="btn c3 t-btn m-2 p-1 w-25" id="btnBuscarOtraFecha" onclick="recargarPagina()" style="display: none;">
+            <p class = "h3 fw-bold">Buscar Otra Fecha</p>
+          </button>
+
+          <!-- Agrega un contenedor para el mensaje de error -->
+          <div id="mensajeError" style="color: red; display: none;">No hay datos para la fecha ingresada. Por favor, ingrese otra fecha.</div>
+          
           </div>
         </div>
       </section>
@@ -397,6 +470,7 @@
   </script>
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.1/dist/js/bootstrap.min.js" integrity="sha384-7VPbUDkoPSGFnVtYi0QogXtr74QeVeeIs99Qfg5YCF+TidwNdjvaKZX19NZ/e6oz" crossorigin="anonymous">
   </script>
+
 
   <!-- Scripts Propio -->
   <script>
@@ -420,19 +494,22 @@
       document.getElementById("formulario2").style.display = "block";
     }
 
-    document.getElementById("Registarcomprabtn").onclick = function(){
-      document.getElementById("formulario2").style.display = "none";
+
+    document.getElementById("ver-listado-productos").onclick = function() {
+      document.getElementById("formulario3").style.display = "block";
     }
 
-    document.getElementById("agregarproductobtn").onclick = function(){
-      document.getElementById("formulario1").style.display = "none";
-    }
   </script>
 
-  <script src="../js/caja.js"></script>
-  <script src="../js/compras.js"></script>
-  <script src="../js/listaProductos.js"></script>
+
+  <script src="../js/caja_diaria.js"></script>
   <script src="../js/registar_producto.js"></script>
+  <script src="../js/compraProducto.js"></script>
+  <script src="../js/listadoProductos.js"></script>
+  <script src="../js/generarInformes.js"></script>
+ 
+  
+
 </body>
 
 </html>
